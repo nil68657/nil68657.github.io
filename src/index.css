@@ -1911,7 +1911,7 @@ a.project-action:hover {
   margin-top: 16px;
 }
 
-.oss-repo li a {
+.oss-repo li a:not(.oss-via) {
   display: grid;
   grid-template-columns: 58px 56px minmax(0, 1fr);
   gap: 10px;
@@ -1935,14 +1935,28 @@ a.project-action:hover {
   text-transform: uppercase;
 }
 
-.oss-state-merged {
+.oss-state-merged,
+.oss-state-credited {
   color: var(--accent);
 }
 
 .oss-state-open,
-.oss-state-closed,
 .oss-number {
   color: var(--muted);
+}
+
+.oss-via {
+  display: block;
+  padding: 0 0 7px 134px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+}
+
+.oss-via:hover,
+.oss-via:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
 }
 
 /* ---------- Contact ---------- */
@@ -2449,8 +2463,12 @@ a.project-action:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .oss-repo li a {
+  .oss-repo li a:not(.oss-via) {
     grid-template-columns: 50px 50px minmax(0, 1fr);
+  }
+
+  .oss-via {
+    padding-left: 120px;
   }
 
   .project-copy h3 {

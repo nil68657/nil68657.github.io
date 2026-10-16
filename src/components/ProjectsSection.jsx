@@ -10,9 +10,8 @@ function ArrowUpRight() {
 
 export function ProjectsSection() {
   const allPrs = OSS_CONTRIBUTIONS.flatMap((group) => group.prs)
-  const mergedCount = allPrs.filter((pr) => pr.state === 'merged').length
+  const landedCount = allPrs.filter((pr) => pr.state === 'merged' || pr.state === 'credited').length
   const openCount = allPrs.filter((pr) => pr.state === 'open').length
-  const closedCount = allPrs.filter((pr) => pr.state === 'closed').length
 
   return (
     <section id="projects" className="section projects-section" aria-labelledby="projects-heading">
@@ -63,11 +62,9 @@ export function ProjectsSection() {
         <div className="oss-block fade-up" aria-labelledby="oss-heading">
           <div className="oss-heading">
             <p className="section-kicker">Upstream open source</p>
-            <h3 id="oss-heading">Fixes sent to DuckDB, DuckLake, pg_duckdb, and Ibis.</h3>
+            <h3 id="oss-heading">Fixes sent to DuckDB, pg_duckdb, Dask, Ibis, and pgrust.</h3>
             <p className="oss-summary">
-              {mergedCount} merged, {openCount} open
-              {closedCount > 0 ? `, ${closedCount} closed` : ''} across {OSS_CONTRIBUTIONS.length}{' '}
-              repositories.
+              {landedCount} landed, {openCount} in review across {OSS_CONTRIBUTIONS.length} repositories.
             </p>
           </div>
           <div className="oss-repos">
@@ -91,6 +88,16 @@ export function ProjectsSection() {
                         <span className="oss-number">#{pr.number}</span>
                         <span className="oss-title">{pr.title}</span>
                       </a>
+                      {pr.via ? (
+                        <a
+                          className="oss-via"
+                          href={`https://github.com/${group.repo}/pull/${pr.via}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          landed in #{pr.via} with author credit
+                        </a>
+                      ) : null}
                     </li>
                   ))}
                 </ul>
