@@ -64,7 +64,7 @@ export function ProjectsSection() {
             <p className="section-kicker">Upstream open source</p>
             <h3 id="oss-heading">Fixes sent to DuckDB, pg_duckdb, Dask, Ibis, and pgrust.</h3>
             <p className="oss-summary">
-              {landedCount} landed, {openCount} in review across {OSS_CONTRIBUTIONS.length} repositories.
+              {landedCount} landed, {openCount} open across {OSS_CONTRIBUTIONS.length} repositories.
             </p>
           </div>
           <div className="oss-repos">
@@ -96,6 +96,11 @@ export function ProjectsSection() {
                           rel="noopener noreferrer"
                         >
                           landed in #{pr.via} with author credit
+                        </a>
+                      ) : null}
+                      {pr.note ? (
+                        <a className="oss-via" href={pr.noteHref} target="_blank" rel="noopener noreferrer">
+                          {pr.note}
                         </a>
                       ) : null}
                     </li>

@@ -210,8 +210,8 @@ export const PROJECTS = [
     index: '01',
     title: 'NilDB',
     description:
-      'A Redis-protocol database written in Go on RocksDB, with MongoDB-style documents, geo queries, and snapshot analytics. Work in progress.',
-    tags: ['Go', 'RocksDB', 'Redis protocol', 'Storage engines'],
+      'A Redis-protocol database in Go with MongoDB-style documents, geo queries, and snapshot analytics. Storage is pluggable: RocksDB, or Rust LSM-tree, B+-tree, and Postgres-style heap engines behind one interface, with a web console. Work in progress.',
+    tags: ['Go', 'Rust', 'RocksDB', 'Redis protocol', 'Storage engines'],
     href: 'https://github.com/nil68657/nildb',
   },
   {
@@ -264,14 +264,15 @@ export const PROJECTS = [
   },
 ]
 
-// Upstream pull requests, verified against GitHub on 2026-10-15.
+// Upstream pull requests, verified against GitHub on 2026-12-16.
 // state: 'merged' landed as-is; 'credited' landed inside a maintainer's combined PR
-// with author credit kept (link in `via`); 'open' is in review. Closed PRs are not listed.
+// with author credit kept (link in `via`); 'open' is awaiting review. `note`/`noteHref` add one line
+// of context under a PR. Closed PRs are not listed.
 export const OSS_CONTRIBUTIONS = [
   {
     repo: 'duckdb/duckdb',
     description:
-      'Crash and type fixes in the DuckDB engine: aggregate state import and export, integer casts, JSON and VARIANT nesting limits, prepared statements, and list comprehensions.',
+      'Crash and correctness fixes in the DuckDB engine: aggregate state import and export, DECIMAL results from approx_quantile, integer casts, and prepared statements that reference a sequence.',
     prs: [
       { number: 26428, title: 'Fix enum_range_boundary crash on an untyped NULL', state: 'merged' },
       { number: 26511, title: 'Validate counts when importing an approx_top_k state', state: 'merged' },
@@ -279,9 +280,6 @@ export const OSS_CONTRIBUTIONS = [
       { number: 26513, title: 'Keep the DECIMAL type in approx_quantile results', state: 'credited', via: 27147 },
       { number: 26602, title: 'Reject a sign followed only by whitespace in integer casts', state: 'credited', via: 27147 },
       { number: 26606, title: 'Rebind a prepared currval() when its sequence changes', state: 'credited', via: 27059 },
-      { number: 26604, title: 'Bound the nesting depth of a json_transform structure', state: 'open' },
-      { number: 26605, title: 'Bound the nesting depth variant_contains follows', state: 'open' },
-      { number: 26608, title: 'Keep casts when rewriting a list comprehension', state: 'open' },
     ],
   },
   {
@@ -314,7 +312,15 @@ export const OSS_CONTRIBUTIONS = [
   {
     repo: 'ibis-project/ibis',
     description: 'DuckDB backend fix for the Python dataframe library.',
-    prs: [{ number: 12140, title: 'Parse the CRS that DuckDB spatial >= 1.5 reports', state: 'open' }],
+    prs: [
+      {
+        number: 12140,
+        title: 'Parse the CRS that DuckDB spatial >= 1.5 reports',
+        state: 'open',
+        note: 'Run in a downstream ibis 12 build on DuckDB 2.0; queued for maintainer review',
+        noteHref: 'https://github.com/ibis-project/ibis/pull/12140#issuecomment-6640324590',
+      },
+    ],
   },
   {
     repo: 'ibis-project/ibis-substrait',
