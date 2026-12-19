@@ -208,6 +208,22 @@ export const CAPABILITIES = [
 export const PROJECTS = [
   {
     index: '01',
+    title: 'NilDB',
+    description:
+      'A Redis-protocol database in Go with MongoDB-style documents, geo queries, and snapshot analytics. Storage is pluggable: RocksDB, or Rust LSM-tree, B+-tree, and Postgres-style heap engines behind one interface, with a web console. Work in progress.',
+    tags: ['Go', 'Rust', 'RocksDB', 'Redis protocol', 'Storage engines'],
+    href: 'https://github.com/nil68657/nildb',
+  },
+  {
+    index: '02',
+    title: 'Deadline Compass',
+    description:
+      'A searchable tracker of academic calls for papers, summits, and industry conference deadlines, with bounded discovery scans and a dependency-free static site.',
+    tags: ['Python', 'JavaScript', 'GitHub Pages', 'Data pipelines'],
+    href: 'https://nil68657.github.io/deadline-compass/',
+  },
+  {
+    index: '03',
     title: 'YouTube Clickbait Detection',
     description:
       'A desktop application that summarizes YouTube captions with local Ollama models and compares the content with its title to identify clickbait.',
@@ -215,7 +231,7 @@ export const PROJECTS = [
     href: 'https://github.com/nil68657/Youtube_Clickbait_Detection',
   },
   {
-    index: '02',
+    index: '04',
     title: 'Duplicate Question Detection',
     description:
       'A character-level RNN and SVM ensemble using Word2Vec and bag-of-words representations, tuned across TensorFlow and PyTorch.',
@@ -223,7 +239,7 @@ export const PROJECTS = [
     href: 'https://github.com/nil68657/Quora-Duplicate-Question-Pairs-ML',
   },
   {
-    index: '03',
+    index: '05',
     title: 'Indian Language Voice Translator',
     description:
       'Voice and audio translation for major Indian languages with modern FastAPI web and native Tkinter desktop interfaces.',
@@ -231,7 +247,7 @@ export const PROJECTS = [
     href: 'https://github.com/nil68657/indian-language-translator',
   },
   {
-    index: '04',
+    index: '06',
     title: 'Make Money Last',
     description:
       'A relocation runway simulator that compares two cities and shows how long savings last under different cost-of-living assumptions.',
@@ -239,12 +255,91 @@ export const PROJECTS = [
     href: 'https://github.com/nil68657/make-money-last',
   },
   {
-    index: '05',
+    index: '07',
     title: 'X Opinionate',
     description:
       'A Streamlit workspace for trend analysis, brand sentiment, and stance detection using Claude-assisted opinion-mining workflows.',
     tags: ['Python', 'Streamlit', 'Claude', 'Plotly'],
     href: 'https://github.com/nil68657/x-opinionate',
+  },
+]
+
+// Upstream pull requests, verified against GitHub on 2026-12-16.
+// state: 'merged' landed as-is; 'credited' landed inside a maintainer's combined PR
+// with author credit kept (link in `via`); 'open' is awaiting review. `note`/`noteHref` add one line
+// of context under a PR. Closed PRs are not listed.
+export const OSS_CONTRIBUTIONS = [
+  {
+    repo: 'duckdb/duckdb',
+    description:
+      'Crash and correctness fixes in the DuckDB engine: aggregate state import and export, DECIMAL results from approx_quantile, integer casts, and prepared statements that reference a sequence.',
+    prs: [
+      { number: 26428, title: 'Fix enum_range_boundary crash on an untyped NULL', state: 'merged' },
+      { number: 26511, title: 'Validate counts when importing an approx_top_k state', state: 'merged' },
+      { number: 26512, title: 'Type-check the ORDER BY field of to_aggregate_state', state: 'merged' },
+      { number: 26513, title: 'Keep the DECIMAL type in approx_quantile results', state: 'credited', via: 27147 },
+      { number: 26602, title: 'Reject a sign followed only by whitespace in integer casts', state: 'credited', via: 27147 },
+      { number: 26606, title: 'Rebind a prepared currval() when its sequence changes', state: 'credited', via: 27059 },
+    ],
+  },
+  {
+    repo: 'duckdb/pg_duckdb',
+    description: 'Query translation fixes in the Postgres extension that runs analytical queries on DuckDB.',
+    prs: [
+      { number: 1086, title: 'Translate the POSIX regex operators to regexp_matches()', state: 'open' },
+      { number: 1087, title: 'Convert the minimum hugeint to numeric without overflowing', state: 'open' },
+      { number: 1088, title: 'Label float4 constants in pushed-down filters', state: 'open' },
+    ],
+  },
+  {
+    repo: 'dask/dask',
+    description: 'Array, utility, and documentation fixes in the parallel computing library.',
+    prs: [
+      { number: 12628, title: 'Honour compute=False in to_hdf5', state: 'open' },
+      { number: 12629, title: 'Fix 27 Sphinx warnings in the docs build', state: 'open' },
+      { number: 12630, title: 'Render derived_from inconsistencies as an indented list', state: 'open' },
+    ],
+  },
+  {
+    repo: 'dask/distributed',
+    description: 'Dashboard and documentation fixes in the Dask scheduler.',
+    prs: [
+      { number: 9373, title: 'Scale worker table warning colors with worker-ttl', state: 'open' },
+      { number: 9371, title: 'Describe the fields returned by Client.scheduler_info', state: 'open' },
+      { number: 9372, title: 'List cytoolz as an optional dependency', state: 'open' },
+    ],
+  },
+  {
+    repo: 'ibis-project/ibis',
+    description: 'DuckDB backend fix for the Python dataframe library.',
+    prs: [
+      {
+        number: 12140,
+        title: 'Parse the CRS that DuckDB spatial >= 1.5 reports',
+        state: 'open',
+        note: 'Run in a downstream ibis 12 build on DuckDB 2.0; queued for maintainer review',
+        noteHref: 'https://github.com/ibis-project/ibis/pull/12140#issuecomment-6640324590',
+      },
+    ],
+  },
+  {
+    repo: 'ibis-project/ibis-substrait',
+    description: 'Compiler fixes in the Ibis to Substrait translation layer.',
+    prs: [
+      { number: 1319, title: 'Require substrait below 0.27', state: 'open' },
+      { number: 1320, title: "Pass the whitespace characters to Substrait's trim functions", state: 'open' },
+      { number: 1321, title: 'Compile hour, minute, second and millisecond of a time', state: 'open' },
+    ],
+  },
+  {
+    repo: 'ibis-project/ibis-ml',
+    description: 'Documentation fix for the Ibis machine-learning preprocessing library.',
+    prs: [{ number: 185, title: 'Say that type selectors skip categorical columns', state: 'open' }],
+  },
+  {
+    repo: 'malisper/pgrust',
+    description: 'Contributor documentation for the Rust port of PostgreSQL.',
+    prs: [{ number: 141, title: 'Record what a clone needs to rerun the regression suite', state: 'open' }],
   },
 ]
 

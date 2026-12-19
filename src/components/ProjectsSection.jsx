@@ -1,4 +1,4 @@
-import { PROFILE, PROJECTS } from '../data/portfolio'
+import { OSS_CONTRIBUTIONS, PROFILE, PROJECTS } from '../data/portfolio'
 
 function ArrowUpRight() {
   return (
@@ -9,6 +9,10 @@ function ArrowUpRight() {
 }
 
 export function ProjectsSection() {
+  const allPrs = OSS_CONTRIBUTIONS.flatMap((group) => group.prs)
+  const landedCount = allPrs.filter((pr) => pr.state === 'merged' || pr.state === 'credited').length
+  const openCount = allPrs.filter((pr) => pr.state === 'open').length
+
   return (
     <section id="projects" className="section projects-section" aria-labelledby="projects-heading">
       <div className="section-shell">
@@ -53,6 +57,58 @@ export function ProjectsSection() {
               )}
             </article>
           ))}
+        </div>
+
+        <div className="oss-block fade-up" aria-labelledby="oss-heading">
+          <div className="oss-heading">
+            <p className="section-kicker">Upstream open source</p>
+            <h3 id="oss-heading">Fixes sent to DuckDB, pg_duckdb, Dask, Ibis, and pgrust.</h3>
+            <p className="oss-summary">
+              {landedCount} landed, {openCount} open across {OSS_CONTRIBUTIONS.length} repositories.
+            </p>
+          </div>
+          <div className="oss-repos">
+            {OSS_CONTRIBUTIONS.map((group) => (
+              <article className="oss-repo" key={group.repo}>
+                <h4>
+                  <a href={`https://github.com/${group.repo}`} target="_blank" rel="noopener noreferrer">
+                    {group.repo}
+                  </a>
+                </h4>
+                <p>{group.description}</p>
+                <ul>
+                  {group.prs.map((pr) => (
+                    <li key={pr.number}>
+                      <a
+                        href={`https://github.com/${group.repo}/pull/${pr.number}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span className={`oss-state oss-state-${pr.state}`}>{pr.state}</span>
+                        <span className="oss-number">#{pr.number}</span>
+                        <span className="oss-title">{pr.title}</span>
+                      </a>
+                      {pr.via ? (
+                        <a
+                          className="oss-via"
+                          href={`https://github.com/${group.repo}/pull/${pr.via}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          landed in #{pr.via} with author credit
+                        </a>
+                      ) : null}
+                      {pr.note ? (
+                        <a className="oss-via" href={pr.noteHref} target="_blank" rel="noopener noreferrer">
+                          {pr.note}
+                        </a>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
