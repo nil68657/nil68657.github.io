@@ -4,13 +4,19 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "openui": "node scripts/build-openui.mjs",
+    "predev": "npm run openui",
     "dev": "vite",
+    "prebuild": "npm run openui",
     "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@openuidev/lang-core": "^1.3.1",
+    "@openuidev/react-lang": "^1.3.1",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/react": "^19.2.18",

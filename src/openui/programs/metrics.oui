@@ -1,0 +1,1 @@
+root = Section(Figures([Figure("13+", "years building data platforms"), Figure("2 PB", "telemetry processed per quarter"), Figure("$5M+", "in revenue added and costs cut"), Figure("85%", "fewer Sev-2 incidents, year over year")]))

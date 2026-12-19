@@ -9,10 +9,10 @@ export const PROFILE = {
 }
 
 export const METRICS = [
-  { value: '13+', label: 'years architecting data platforms' },
+  { value: '13+', label: 'years building data platforms' },
   { value: '2 PB', label: 'telemetry processed per quarter' },
-  { value: '$5M+', label: 'measurable revenue and cost impact' },
-  { value: '85%', label: 'YoY reduction in Sev-2 incidents' },
+  { value: '$5M+', label: 'in revenue added and costs cut' },
+  { value: '85%', label: 'fewer Sev-2 incidents, year over year' },
 ]
 
 export const IMPACT_STORIES = [
@@ -21,9 +21,9 @@ export const IMPACT_STORIES = [
     index: '01',
     company: 'AMD',
     eyebrow: 'Enterprise lakehouse · Data + AI',
-    title: 'A unified data foundation for silicon at petabyte scale.',
+    title: 'One lakehouse for AMD’s silicon data.',
     description:
-      'Own the target-state architecture connecting silicon validation, manufacturing, telemetry, automation, and SaaS data through a governed Lakehouse with Data Mesh and Data Fabric overlays—then out to the GPU clusters where models are trained, tuned, and served.',
+      'I own the target architecture that brings silicon validation, manufacturing, telemetry, automation, and SaaS data into one governed lakehouse, with Data Mesh and Data Fabric on top. The same data feeds the GPU clusters where models are trained, tuned, and served.',
     outcomes: [
       { value: '2 PB', label: 'telemetry / quarter' },
       { value: '<1 ms', label: 'p9999 serving latency' },
@@ -36,9 +36,9 @@ export const IMPACT_STORIES = [
     index: '02',
     company: 'TransUnion',
     eyebrow: 'Feature platform · Real-time MLOps',
-    title: 'Faster fraud decisions with a multi-cloud feature plane.',
+    title: 'A feature store that cut fraud inference from 35 ms to 7 ms.',
     description:
-      'Designed online/offline feature serving, identity pipelines, and privacy-preserving cleanrooms across fraud, credit, cyber, and churn product lines.',
+      'I designed online and offline feature serving, identity pipelines, and privacy-preserving clean rooms for the fraud, credit, cyber, and churn product lines.',
     outcomes: [
       { value: '35→7 ms', label: 'inference latency' },
       { value: '32%', label: 'lift in fraud identification' },
@@ -51,9 +51,9 @@ export const IMPACT_STORIES = [
     index: '03',
     company: 'Amazon',
     eyebrow: 'Data strategy · Platform reliability',
-    title: 'A modern analytics roadmap that removed delivery friction.',
+    title: 'Data platforms for Amazon’s fintech, education, retail, and FMCG clients.',
     description:
-      'Architected Lakehouse, Lake, Mesh, and Mart patterns for FinTech, education, retail, and FMCG clients while establishing quality and reliability guardrails.',
+      'I designed lakehouse, data lake, mesh, and mart architectures for these clients, and set the data-quality checks and SLAs their teams ran on.',
     outcomes: [
       { value: '90%', label: 'fewer blocker-driven misses' },
       { value: '70%', label: 'lower query latency' },
@@ -71,10 +71,10 @@ export const EXPERIENCES = [
     location: 'Austin, TX',
     period: 'Jul 2024 — Present',
     highlights: [
-      'Own AMD’s enterprise target-state architecture: a Unified Lakehouse with federated Data Mesh and Data Fabric overlays across silicon validation, manufacturing, automation, telemetry, and SaaS sources.',
-      'Architected Kafka, OneHouse, Aerospike, Trino, Dremio, Spark, and Elasticsearch serving infrastructure sustaining sub-millisecond p9999 latency across 2 PB of quarterly data.',
-      'Built agentic DataOps with Claude, OpenAI, LangChain, and LangGraph, reducing manual quality, monitoring, and anomaly triage by 60%.',
-      'Architect the GPU-accelerated AI layer on multi-node ROCm and HPC clusters: distributed training, parameter-efficient fine-tuning, and high-throughput vLLM inference serving.',
+      'Own AMD’s enterprise target architecture, a single lakehouse with federated Data Mesh and Data Fabric layers over silicon validation, manufacturing, automation, telemetry, and SaaS sources.',
+      'Architected Kafka, OneHouse, Aerospike, Trino, Dremio, Spark, and Elasticsearch serving infrastructure that holds sub-millisecond p9999 latency over 2 PB of data a quarter.',
+      'Built agentic DataOps on Claude, OpenAI, LangChain, and LangGraph that cut manual data-quality, monitoring, and anomaly triage work by 60%.',
+      'Design the AI layer on multi-node ROCm and HPC clusters, covering distributed training, parameter-efficient fine-tuning, and vLLM inference serving.',
       'Lead 12+ engineers and AI/ML scientists across Power Management, Performance Logging, Manufacturing, and Test Automation programs.',
     ],
   },
@@ -85,10 +85,10 @@ export const EXPERIENCES = [
     location: 'Austin, TX',
     period: 'Apr 2023 — Jul 2024',
     highlights: [
-      'Set enterprise data architecture and go-to-market strategy across fraud, device, credit, cyber, and churn product lines while leading 18 engineers and data scientists.',
+      'Set data architecture and go-to-market strategy for the fraud, device, credit, cyber, and churn product lines, and led 18 engineers and data scientists.',
       'Designed an Aerospike-backed online/offline feature store that cut inference latency from 35 ms to 7 ms and saved $1.2M annually.',
-      'Integrated GenAI and RAG into customer data products, lifting fraud-identification accuracy by 32% YoY.',
-      'Architected a multi-cloud MLOps serving plane with GPU-backed inference endpoints that generated $1M+ in net-new annual product revenue.',
+      'Added GenAI and RAG to customer data products, which raised fraud-identification accuracy 32% year over year.',
+      'Designed a multi-cloud MLOps serving layer with GPU inference endpoints that brought in $1M+ a year in new product revenue.',
     ],
   },
   {
@@ -98,9 +98,9 @@ export const EXPERIENCES = [
     location: 'Arlington, VA',
     period: 'Jul 2020 — Apr 2023',
     highlights: [
-      'Architected enterprise data strategy across Lakehouse, Lake, Mesh, and Mart patterns for FinTech, education, retail, and FMCG clients.',
+      'Wrote the data strategy for fintech, education, retail, and FMCG clients, using lakehouse, data lake, mesh, and mart designs.',
       'Reduced data-blocker delivery misses by 90% and query latency by 70% through Iceberg, Project Nessie, and optimized lake caching.',
-      'Established data quality, SLA, and resolution frameworks that reduced Sev-2 incidents by 50% annually.',
+      'Set up data-quality checks, SLAs, and an incident process that halved Sev-2 incidents each year.',
       'Led six business intelligence engineers, data scientists, and data engineers across multiple customer engagements.',
     ],
   },
@@ -135,7 +135,7 @@ export const EXPERIENCES = [
     period: 'Jul 2013 — Aug 2016',
     highlights: [
       'Led three data engineers delivering enterprise ETL and BI pipelines that generated $500K in annual revenue growth.',
-      'Engineered a 50-node Spark streaming cluster processing more than 10 TB daily with Kafka, Flume, Impala, and HBase.',
+      'Built a 50-node Spark streaming cluster that processed more than 10 TB a day with Kafka, Flume, Impala, and HBase.',
       'Delivered AWS and Azure integrations and CI/CD automation across large data-warehouse and Hadoop migrations.',
     ],
   },
@@ -145,20 +145,20 @@ export const CAPABILITIES = [
   {
     number: '01',
     title: 'Architecture',
-    description: 'Target states that balance ambition with operability—from first diagram to production guardrails.',
+    description: 'Target architectures, and the guardrails that keep production systems on them.',
     items: ['Data Lakehouse', 'Data Mesh', 'Data Fabric', 'Data Products', 'Data Contracts', 'Event-driven systems'],
   },
   {
     number: '02',
     title: 'Data platforms',
-    description: 'Batch, streaming, and real-time serving planes designed around clear reliability and cost envelopes.',
+    description: 'Batch, streaming, and real-time serving, each with a stated latency and cost budget.',
     items: ['Databricks', 'Snowflake', 'Kafka', 'Spark', 'Flink', 'Iceberg', 'Airflow', 'Dagster'],
   },
   {
     number: '03',
     title: 'AI, training + inference',
     description:
-      'The full model lifecycle: distributed GPU training, parameter-efficient fine-tuning, retrieval grounding, evaluation, and serving that holds its latency budget.',
+      'Distributed GPU training, parameter-efficient fine-tuning, retrieval, evaluation, and serving within a latency budget.',
     items: [
       'Claude',
       'OpenAI',
@@ -177,7 +177,7 @@ export const CAPABILITIES = [
     number: '04',
     title: 'Cloud, GPU + scale',
     description:
-      'Multi-cloud and HPC foundations shaped for latency, throughput, resilience, security, and ownership.',
+      'Infrastructure on AWS, GCP, Azure, and AMD’s multi-node GPU clusters.',
     items: [
       'AWS',
       'GCP',
@@ -194,13 +194,13 @@ export const CAPABILITIES = [
   {
     number: '05',
     title: 'Governance',
-    description: 'Federated controls that make high-quality data easier to discover, trust, and safely reuse.',
+    description: 'Catalogs, lineage, data-quality monitoring, and the compliance controls auditors ask for.',
     items: ['Unity Catalog', 'Collibra', 'Alation', 'Monte Carlo', 'OpenLineage', 'SOC 2', 'NIST 800-53'],
   },
   {
     number: '06',
     title: 'Technical leadership',
-    description: 'Architecture review, product strategy, and hands-on direction for multidisciplinary teams.',
+    description: 'Architecture boards, product strategy, and teams of up to 18 engineers and scientists.',
     items: ['Architecture boards', '0→1 platforms', '1→100 scale-out', 'Executive advisory', 'Team leadership'],
   },
 ]
