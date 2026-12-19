@@ -87,7 +87,7 @@ export function ExperienceTimeline() {
 
   return (
     <>
-      <div className="career-layout fade-up">
+      <div className="career-layout">
         <div className="career-rail">
           <div className="career-rail-head">
             <p className="career-rail-label">Timeline · newest first</p>
@@ -194,7 +194,7 @@ export function ExperienceTimeline() {
       </div>
 
       <div className="credentials-grid">
-        <article className="credential-card fade-up">
+        <article className="credential-card">
           <p className="credential-label">Education</p>
           {EDUCATION.map((item) => (
             <div className="education-row" key={item.degree}>
@@ -205,7 +205,7 @@ export function ExperienceTimeline() {
           ))}
         </article>
 
-        <article className="credential-card fade-up">
+        <article className="credential-card">
           <p className="credential-label">Certifications</p>
           <ul className="certification-list">
             {CERTIFICATIONS.map((certification) => (
