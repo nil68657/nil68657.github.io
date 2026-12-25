@@ -1,6 +1,7 @@
 // React renderers for the OpenUI library in ./library.js, and the block that renders
 // one generated program (src/openui/programs/*.oui) on the page.
 import { Renderer } from '@openuidev/react-lang'
+import { ProjectShadows } from '../components/ProjectShadows'
 import { createPortfolioLibrary } from './library'
 
 // Child components arrive as parsed element nodes; their values sit on `.props`.
@@ -35,18 +36,26 @@ const renderers = {
   Cases: ({ props }) => (
     <div className="cases">
       {propsOf(props.items).map((story) => (
-        <article className="case" key={story.index}>
-          <p className="case-meta">
-            <span className="numeral">{story.index}</span>
-            <span>{story.company}</span>
-            <span>{story.kicker}</span>
-          </p>
-          <h3>{story.title}</h3>
-          <p className="case-body">{story.body}</p>
-          <FigureList items={story.outcomes} className="case-outcomes" />
-          <p className="tool-line">
-            <span className="tool-line-label">Stack</span> {story.stack.join(' · ')}
-          </p>
+        <article className="window case" key={story.index}>
+          <div className="window-bar" aria-hidden>
+            <i />
+            <i />
+            <i />
+            <span>impact/{story.company.toLowerCase()}.md</span>
+          </div>
+          <div className="window-body">
+            <p className="case-meta">
+              <span className="numeral">{story.index}</span>
+              <span className="case-company">{story.company}</span>
+              <span>{story.kicker}</span>
+            </p>
+            <h3>{story.title}</h3>
+            <p className="case-body">{story.body}</p>
+            <FigureList items={story.outcomes} className="case-outcomes" />
+            <p className="tool-line">
+              <span className="tool-line-label">stack:</span> {story.stack.join(' · ')}
+            </p>
+          </div>
         </article>
       ))}
     </div>
@@ -66,23 +75,25 @@ const renderers = {
   ),
 
   Projects: ({ props }) => (
-    <ol className="projects">
-      {propsOf(props.items).map((project) => (
-        <li className="project" key={project.index}>
-          <span className="numeral">{project.index}</span>
-          <div>
-            <h3>
-              <a href={project.href} target="_blank" rel="noopener noreferrer">
-                {project.title}
-                <ExternalArrow />
-              </a>
-            </h3>
-            <p>{project.body}</p>
-            <p className="tool-line">{project.tags.join(' · ')}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
+    <ProjectShadows>
+      <ol className="projects">
+        {propsOf(props.items).map((project) => (
+          <li className="project" key={project.index}>
+            <span className="numeral">{project.index}</span>
+            <div>
+              <h3>
+                <a href={project.href} target="_blank" rel="noopener noreferrer">
+                  {project.title}
+                  <ExternalArrow />
+                </a>
+              </h3>
+              <p>{project.body}</p>
+              <p className="tool-line">{project.tags.join(' · ')}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </ProjectShadows>
   ),
 
   Upstream: ({ props }) => {
@@ -90,8 +101,8 @@ const renderers = {
     return (
       <div className="upstream">
         <p className="upstream-tally">
-          <strong>{props.landed}</strong> landed, <strong>{props.open}</strong> open, across{' '}
-          <strong>{repos.length}</strong> repositories.
+          <span className="ok">{props.landed} landed</span> · <span>{props.open} open</span> ·{' '}
+          <span>{repos.length} repositories</span>
         </p>
         <div className="repos">
           {repos.map((repo) => {
@@ -114,7 +125,10 @@ const renderers = {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        <span className={`pr-state pr-state-${pr.state}`}>{pr.state}</span>
+                        <span className={`pr-state pr-state-${pr.state}`}>
+                          <span aria-hidden>{pr.state === 'open' ? '○ ' : '✓ '}</span>
+                          {pr.state}
+                        </span>
                         <span className="pr-number">#{pr.number}</span>
                         <span className="pr-title">{pr.title}</span>
                       </a>
@@ -125,7 +139,7 @@ const renderers = {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          landed in #{pr.via} with author credit
+                          → landed in #{pr.via} with author credit
                         </a>
                       ) : null}
                       {pr.note ? (
@@ -143,6 +157,41 @@ const renderers = {
       </div>
     )
   },
+
+  Talks: ({ props }) => (
+    <ol className="talks">
+      {propsOf(props.items).map((talk) => (
+        <li className="talk" key={talk.href}>
+          <p className="talk-meta">
+            <span className="talk-date">{talk.date}</span>
+            <span>{talk.format}</span>
+          </p>
+          <div>
+            <h3>
+              <a href={talk.href} target="_blank" rel="noopener noreferrer">
+                {talk.title}
+                <ExternalArrow />
+              </a>
+            </h3>
+            <p className="talk-event">{talk.event}</p>
+            <p className="talk-body">{talk.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  ),
+
+  Venues: ({ props }) => (
+    <ul className="venues">
+      {propsOf(props.items).map((venue) => (
+        <li className="venue" key={venue.venue}>
+          <h3>{venue.venue}</h3>
+          <p>{venue.name}</p>
+          <p className="venue-years">{venue.years.join(' · ')}</p>
+        </li>
+      ))}
+    </ul>
+  ),
 }
 
 const library = createPortfolioLibrary(renderers)

@@ -1,0 +1,1 @@
+root = Section(Venues([Venue("IEEE EDUCON", "Global Engineering Education Conference", ["2026", "2027"]), Venue("ACM SIGKDD", "Conference on Knowledge Discovery and Data Mining", ["2026"]), Venue("ACM PLDI", "Conference on Programming Language Design and Implementation", ["2026"])]))
