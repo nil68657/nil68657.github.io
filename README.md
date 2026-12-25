@@ -9,6 +9,9 @@ Static portfolio for Nilanjan Chatterjee, Principal Data Architect. The site hig
 - Scroll-reactive Mandelbrot backdrop (WebGL with CPU and reduced-motion fallbacks)
 - Orientation-aware experience timeline with keyboard navigation
 - Impact stories, expertise cards, and pinned GitHub projects
+- Conference talks and peer-review service
+- Section links lit by a spotlight that follows the pointer or keyboard focus
+- Split-flap section headings, fern shadows on the project cards, and a dithered portrait that breaks apart on click (all drawn in plain CSS and canvas, and still with reduced motion)
 - Responsive layout, semantic HTML, and plain CSS (no UI framework)
 
 ## Technology

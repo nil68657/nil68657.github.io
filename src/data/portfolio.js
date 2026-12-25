@@ -6,6 +6,7 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/nil68657/',
   github: 'https://github.com/nil68657',
   leetcode: 'https://leetcode.com/u/hailgilfoyle/',
+  scholar: 'https://scholar.google.com/citations?user=3mhECPUAAAAJ&hl=en',
 }
 
 export const METRICS = [
@@ -216,6 +217,14 @@ export const PROJECTS = [
   },
   {
     index: '02',
+    title: 'Make Money Last',
+    description:
+      'A relocation runway simulator that compares two cities and shows how long savings last under different cost-of-living assumptions.',
+    tags: ['TypeScript', 'Next.js', 'Data Visualization', 'Personal Finance'],
+    href: 'https://github.com/nil68657/make-money-last',
+  },
+  {
+    index: '03',
     title: 'Deadline Compass',
     description:
       'A searchable tracker of academic calls for papers, summits, and industry conference deadlines, with bounded discovery scans and a dependency-free static site.',
@@ -223,7 +232,7 @@ export const PROJECTS = [
     href: 'https://nil68657.github.io/deadline-compass/',
   },
   {
-    index: '03',
+    index: '04',
     title: 'YouTube Clickbait Detection',
     description:
       'A desktop application that summarizes YouTube captions with local Ollama models and compares the content with its title to identify clickbait.',
@@ -231,7 +240,7 @@ export const PROJECTS = [
     href: 'https://github.com/nil68657/Youtube_Clickbait_Detection',
   },
   {
-    index: '04',
+    index: '05',
     title: 'Duplicate Question Detection',
     description:
       'A character-level RNN and SVM ensemble using Word2Vec and bag-of-words representations, tuned across TensorFlow and PyTorch.',
@@ -239,20 +248,12 @@ export const PROJECTS = [
     href: 'https://github.com/nil68657/Quora-Duplicate-Question-Pairs-ML',
   },
   {
-    index: '05',
+    index: '06',
     title: 'Indian Language Voice Translator',
     description:
       'Voice and audio translation for major Indian languages with modern FastAPI web and native Tkinter desktop interfaces.',
     tags: ['Python', 'FastAPI', 'Speech Recognition', 'gTTS'],
     href: 'https://github.com/nil68657/indian-language-translator',
-  },
-  {
-    index: '06',
-    title: 'Make Money Last',
-    description:
-      'A relocation runway simulator that compares two cities and shows how long savings last under different cost-of-living assumptions.',
-    tags: ['TypeScript', 'Next.js', 'Data Visualization', 'Personal Finance'],
-    href: 'https://github.com/nil68657/make-money-last',
   },
   {
     index: '07',
@@ -341,6 +342,40 @@ export const OSS_CONTRIBUTIONS = [
     description: 'Contributor documentation for the Rust port of PostgreSQL.',
     prs: [{ number: 141, title: 'Record what a clone needs to rerun the regression suite', state: 'open' }],
   },
+]
+
+// Newest first. Titles and dates follow each event's own page.
+export const TALKS = [
+  {
+    date: 'Nov 2026',
+    event: 'Data Engineering & AI Leadership Summit',
+    format: 'Roundtable',
+    title: 'Is the GPU Fleet a Data Platform Problem?',
+    description: 'Tracking GPU errors, measuring shared-GPU usage, and deciding who owns goodput data.',
+    href: 'https://dataaileadership.com/speakers',
+  },
+  {
+    date: 'Jun 2026',
+    event: 'Databricks Data + AI Summit',
+    format: 'Session',
+    title: 'Run Databricks More Efficiently on AMD CPUs: Lessons from AMD’s GPU Telemetry Team',
+    description: 'Running a production GPU telemetry pipeline on AMD CPUs, with higher throughput on less infrastructure.',
+    href: 'https://www.databricks.com/dataaisummit/session/sponsored-amd-run-databricks-more-efficiently-amd-cpus-lessons-amds-gpu',
+  },
+  {
+    date: 'May 2025',
+    event: 'Data Summit 2025',
+    format: 'Talk',
+    title: 'Data Observability and Reliability Engineering in a Real-Time World',
+    description: 'Finding and fixing pipeline problems before they reach analytics and machine learning models.',
+    href: 'https://www.dbta.com/DataSummit/2025/program.aspx#17288',
+  },
+]
+
+export const REVIEWING = [
+  { venue: 'IEEE EDUCON', name: 'Global Engineering Education Conference', years: ['2026', '2027'] },
+  { venue: 'ACM SIGKDD', name: 'Conference on Knowledge Discovery and Data Mining', years: ['2026'] },
+  { venue: 'ACM PLDI', name: 'Conference on Programming Language Design and Implementation', years: ['2026'] },
 ]
 
 export const EDUCATION = [

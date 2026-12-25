@@ -6,7 +6,15 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createParser, jsonToOpenUI } from '@openuidev/lang-core'
-import { CAPABILITIES, IMPACT_STORIES, METRICS, OSS_CONTRIBUTIONS, PROJECTS } from '../src/data/portfolio.js'
+import {
+  CAPABILITIES,
+  IMPACT_STORIES,
+  METRICS,
+  OSS_CONTRIBUTIONS,
+  PROJECTS,
+  REVIEWING,
+  TALKS,
+} from '../src/data/portfolio.js'
 import { createPortfolioLibrary } from '../src/openui/library.js'
 
 const outDir = join(dirname(fileURLToPath(import.meta.url)), '../src/openui/programs')
@@ -79,6 +87,19 @@ const programs = {
       }),
     ),
   }),
+  speaking: el('Talks', {
+    items: TALKS.map((talk) =>
+      el('Talk', {
+        date: talk.date,
+        event: talk.event,
+        format: talk.format,
+        title: talk.title,
+        body: talk.description,
+        href: talk.href,
+      }),
+    ),
+  }),
+  scholar: el('Venues', { items: REVIEWING.map(({ venue, name, years }) => el('Venue', { venue, name, years })) }),
 }
 
 const parser = createParser(library.toJSONSchema(), library.root)
